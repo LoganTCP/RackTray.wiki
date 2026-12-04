@@ -11,6 +11,7 @@
 - [ ] **First-Time Setup Wizard:** Polished onboarding window featuring animated ambient orange & indigo gradient blobs (matching the `.dmg` aesthetic), starting with a **Welcome** screen, stepping through each module with a **Skip** button that automatically hides any skipped module, and finishing on a **"You're all set up!"** screen.
 - [ ] **Themes & Menu Bar Icon Picker:** Customizable accent/theme options and selectable menu bar icon alternatives alongside the default server rack icon.
 - [ ] **macOS Desktop Widgets (WidgetKit):** Native desktop & Notification Center widgets for at-a-glance Proxmox CPU/RAM, LXC health, ZFS status, and active rip/encode progress.
+- [ ] **Scheduled / Automatic Folder Backups:** Configurable recurring backup schedule (e.g. hourly, daily, or weekly) for the one-way `rsync` Folder Backup module, running quietly in the background with optional completion notifications.
 - [ ] **Generic Example IP Placeholders:** Standardize placeholder/example LAN IP addresses in Settings and docs to `192.168.1.x` so they read cleanly as placeholders.
 
 ## Ideas for Future Releases
