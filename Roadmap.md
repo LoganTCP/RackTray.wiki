@@ -7,6 +7,12 @@
 - [x] **Update-Safe Persistent `config.json`:** External JSON config in `~/Library/Application Support/RackTray/config.json` that survives updates.
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
+## Planned Next
+- [ ] **First-Time Setup Wizard:** Polished onboarding window featuring animated ambient orange & indigo gradient blobs (matching the `.dmg` aesthetic), starting with a **Welcome** screen, stepping through each module with a **Skip** button that automatically hides any skipped module, and finishing on a **"You're all set up!"** screen.
+- [ ] **Themes & Menu Bar Icon Picker:** Customizable accent/theme options and selectable menu bar icon alternatives alongside the default server rack icon.
+- [ ] **macOS Desktop Widgets (WidgetKit):** Native desktop & Notification Center widgets for at-a-glance Proxmox CPU/RAM, LXC health, ZFS status, and active rip/encode progress.
+- [ ] **Generic Example IP Placeholders:** Standardize placeholder/example LAN IP addresses in Settings and docs to `192.168.1.x` so they read cleanly as placeholders.
+
 ## Ideas for Future Releases
 - [ ] Multi-node Proxmox cluster selector
 - [ ] Optional Homebrew Cask formula (`brew install --cask racktray`)
