@@ -1,13 +1,16 @@
 # RackTray Roadmap
 
-Planned features and packaging improvements for upcoming releases:
+## Completed in `v1.2.0`
+- [x] **Drag-and-Drop `.dmg` Installer:** Universal macOS `.dmg` with custom Retina Tahoe graphic background and install arrow pointing from `RackTray.app` → `Applications`.
+- [x] **Per-Module Show/Hide Toggles & Separate HandBrake Card:** Independently show or hide Proxmox VE, ARM Disc Ripper, HandBrake Server, and One-Way Folder Backup in Settings, with ARM Ripper and HandBrake Server displayed as distinct cards on the HUD.
+- [x] **Built-In "Start at Login" Checkbox:** Native macOS Login Item toggle (`SMAppService.mainApp`) right in Settings → General.
+- [x] **Update-Safe Persistent `config.json`:** External JSON config in `~/Library/Application Support/RackTray/config.json` that survives updates.
+- [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
-## Packaging & Distribution
-- [ ] **Drag-and-Drop `.dmg` Installer:** Replace `.zip` release downloads with a polished macOS `.dmg` disk image featuring a custom graphic background, an installation arrow pointing from `RackTray.app` to the `/Applications` shortcut, and clean Finder window layout.
-
-## Customization & UX
-- [ ] **Per-Module Show/Hide Toggles:** Add toggles in Settings so users can hide any HUD modules they don't use (e.g., show only Proxmox VE, hide ARM/HandBrake, or hide One-Way Offload) for an even cleaner popover.
-- [ ] **Built-In "Start at Login" Checkbox:** Add a native **Start at Login** toggle directly in Settings backed by macOS `ServiceManagement` (`SMAppService.mainApp`), eliminating the need to manually add `RackTray.app` in System Settings → Login Items.
+## Ideas for Future Releases
+- [ ] Multi-node Proxmox cluster selector
+- [ ] Optional Homebrew Cask formula (`brew install --cask racktray`)
+- [ ] Quick LXC start/stop/reboot actions (opt-in for tokens with `VM.PowerMgmt`)
 
 ---
 ← [Wiki Home](Home)

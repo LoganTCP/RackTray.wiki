@@ -1,52 +1,46 @@
 # Getting Started
 
-This guide covers installing `RackTray.app`, opening it for the first time, and navigating the HUD.
+This guide covers installing `RackTray.app`, opening it for the first time, and customizing the HUD.
 
 ## 1. Install `RackTray.app`
 
-1. Grab the latest Universal release (`RackTray-vX.Y.Z-macos-universal.zip`) from **[Releases](https://github.com/LoganTCP/RackTray/releases/latest)**.
-2. Double-click the `.zip` to extract **`RackTray.app`**.
-3. Drag **`RackTray.app`** into **`/Applications`**.
-4. Open **`RackTray.app`** from Applications or Spotlight.
+1. Download the latest Universal installer (**`RackTray-vX.Y.Z-macos-universal.dmg`**) from **[Releases](https://github.com/LoganTCP/RackTray/releases/latest)**.
+2. Double-click the `.dmg` file and **drag `RackTray.app` into `Applications`**.
+3. Launch **`RackTray.app`** from Applications or Spotlight.
 
 ### Handling macOS Gatekeeper on First Launch
 Because RackTray is ad-hoc signed rather than Apple Developer notarized, macOS may display an *"Apple could not verify RackTray"* alert on the first launch:
 - **Option A:** Right-click (or Control-click) **`RackTray.app`** → click **Open** → confirm **Open**.
 - **Option B:** Open **System Settings → Privacy & Security**, scroll to the Security section, and click **Open Anyway** next to RackTray.
 
-## 2. Menu Bar Icon & Status Indicators
+## 2. Menu Bar Icon & Right-Click Menu
 
-RackTray runs strictly in your menu bar without cluttering the Dock. Its icon dynamically reflects what your homelab is doing:
+RackTray runs strictly in your menu bar without cluttering the Dock:
+- **Left-click** the menu bar icon to open or close the HUD popover.
+- **Right-click** (or Control-click) the menu bar icon for quick actions: **Open RackTray**, **Refresh Now**, **Settings…**, **Reset Popover Size**, and **Quit RackTray (`⌘Q`)**.
 
 | Menu Bar Icon | Meaning |
 | --- | --- |
 | `server.rack` | Normal idle / healthy monitoring state |
 | `opticaldisc.fill` + `%` | Active ARM disc rip/transcode in progress |
 | `film.fill` + `%` | Active separate HandBrake encode in progress |
-| `arrow.triangle.2.circlepath.circle.fill` + `%` | Active one-way `rsync` offload transfer in progress |
+| `arrow.triangle.2.circlepath.circle.fill` + `%` | Active one-way folder backup transfer in progress |
 | `exclamationmark.triangle.fill` | ZFS pool alert (`DEGRADED`, `FAULTED`, active resilver, or I/O errors) |
 
-## 3. Preview Immediately with Demo Mode
+## 3. Visible Modules & Resizable Popover
 
-Want to see what every widget looks like before typing in server credentials?
-1. Click the RackTray menu bar icon and click the **Gear** button (top-right).
+- **Show / Hide Modules:** Open **Settings → Visible Modules** to toggle **Proxmox VE Node Status**, **ARM Disc Ripper**, **HandBrake Server**, and **One-Way Folder Backup (rsync)** independently. Hidden modules are removed from the HUD and paused from background polling.
+- **Auto-Fit & Manual Resize:** By default, RackTray auto-fits its popover height so all enabled modules display without scrolling. Drag the subtle **bottom-right corner grip** to resize width (`380–620pt`) and height (`380–920pt`)—your preferred size saves automatically to `config.json`. Double-click the grip (or right-click the menu bar icon → **Reset Popover Size**) to return to auto-fit.
+
+## 4. Preview Immediately with Demo Mode
+
+1. Click the RackTray menu bar icon → click the **Gear** button (top-right).
 2. Scroll to **General** and toggle **Demo Mode** **ON**.
-3. Switch back to the Dashboard (`<` button) to preview sample CPU/RAM gauges, LXC container badges, a ZFS pool resilver banner, and active rip/encode progress.
-   - *Tip:* Toggling **Use separate HandBrake server** while in Demo Mode previews the split ARM + HandBrake pipeline!
-
-## 4. General Settings
-
-- **Poll Interval:** Choose how often RackTray refreshes Proxmox, ARM, and HandBrake (`5s`, `10s`, `30s`, or `60s`). `10s` is a great default balance between responsiveness and low overhead.
-- **Save Settings:** Always click **Save Settings** at the bottom of the Settings view after making changes—this writes non-sensitive preferences to `UserDefaults` and secrets to your **macOS Keychain**.
-- **Quit RackTray:** Use the **Quit RackTray** button at the bottom-left of Settings.
+3. Switch back to the Dashboard (`<` button) to preview sample CPU/RAM gauges, LXC container badges, a ZFS resilver banner, and live ARM / HandBrake progress.
 
 ## 5. Start Automatically at Login
 
-1. Open **System Settings → General → Login Items & Extensions**.
-2. Click **+** under **Open at Login**.
-3. Select **`/Applications/RackTray.app`**.
-
-*(A built-in Start at Login checkbox inside Settings is planned on the [Roadmap](Roadmap).)*
+Open **Settings → General** and check **Start RackTray at Login** *(uses native macOS `SMAppService.mainApp` when running `RackTray.app`)*.
 
 ---
 ← [Wiki Home](Home) · Next: [Proxmox VE Setup](Proxmox-VE-Setup) →

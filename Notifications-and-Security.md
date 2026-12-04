@@ -1,17 +1,19 @@
 # Notifications & Security
 
-## How Secrets & Settings Are Stored
+## How Config & Secrets Are Stored
 
-RackTray separates sensitive credentials from general preferences:
+RackTray keeps non-sensitive settings in a permanent external JSON file outside the app bundle (so your configuration survives app updates, reinstalls, and switching between `swift run` and `RackTray.app`) while isolating sensitive credentials in **macOS Keychain**:
 
 | Data | Storage Location |
 | --- | --- |
 | Proxmox API Token Secret | **macOS Keychain** (`kSecClassGenericPassword`, service `com.racktray.hud`) |
 | Optional ARM API Key | **macOS Keychain** |
 | Optional HandBrake API Key | **macOS Keychain** |
-| Host URLs, Node Name, Token ID, LXC watch list, SSH paths, poll interval, toggles | **`UserDefaults`** (`com.racktray.hud.settings.v1`) |
+| Host URLs, Node Name, Token ID, LXC watch list, SSH paths, visible modules, popover size, poll interval | **`~/Library/Application Support/RackTray/config.json`** |
 
-Secrets are never written to `UserDefaults`, logs, or project files.
+Secrets are never written to `config.json`, `UserDefaults`, logs, or project files. Click **Reveal Config** under **Settings → General** to open `config.json` in Finder for easy inspection or backup.
+
+> **Automatic Migration:** Upgrading from earlier `v1.0.x` / `v1.1.x` builds (or legacy `Proxmon` builds) automatically migrates your existing `UserDefaults` preferences into `config.json` and reads legacy Keychain entries seamlessly.
 
 ## Self-Signed TLS Certificates
 
@@ -22,16 +24,16 @@ When **Allow self-signed TLS certificates** is enabled for Proxmox (or ARM / Han
 RackTray fires native macOS notifications for:
 - ARM disc rip completions
 - Separate HandBrake encode completions
-- One-way `rsync` offload completions
+- One-way folder backup completions
 
 ### Bundled `RackTray.app` vs. `swift run`
-- **When running `RackTray.app` *(recommended)*:** Uses Apple's native **`UNUserNotificationCenter`** with full app identity (`com.racktray.hud`). You can customize banner style, sound, and Do Not Disturb behavior under **System Settings → Notifications → RackTray**.
-- **When running directly via `swift run` (developer mode):** Because `UNUserNotificationCenter` requires an `.app` bundle proxy, RackTray automatically falls back to macOS native AppleScript notifications (`osascript` with `"Glass"` sound) so alerts still appear without crashing.
+- **When running `RackTray.app` *(recommended)*:** Uses Apple's native **`UNUserNotificationCenter`** with full app identity (`com.racktray.hud`) and a foreground presentation delegate so banners and sounds still deliver while RackTray's popover is open.
+- **When running directly via `swift run` (developer mode):** Automatically falls back to macOS native AppleScript notifications (`osascript` with `"Glass"` sound) because `UNUserNotificationCenter` requires an `.app` bundle proxy.
 
 ### Troubleshooting Missing Notifications
 1. Open RackTray → **Settings** → click **Test Notification**.
-2. If no banner appears when running `RackTray.app`, open **System Settings → Notifications → RackTray** and ensure **Allow Notifications** is toggled **ON** and alert style is set to **Banners** or **Alerts**.
-3. Check that macOS **Focus / Do Not Disturb** isn't silencing banners.
+2. Check **macOS Focus / Sleep / Do Not Disturb**—when a Focus mode is active, macOS delivers notifications silently straight to Notification Center without popping a banner.
+3. Open **System Settings → Notifications → RackTray** and ensure **Allow Notifications** is toggled **ON** and alert style is set to **Banners** or **Alerts**.
 
 ---
-← [Music / Project Offload](Music-Project-Offload) · Next: [Roadmap](Roadmap) →
+← [One-Way Folder Backup](One-Way-Folder-Backup) · Next: [Roadmap](Roadmap) →

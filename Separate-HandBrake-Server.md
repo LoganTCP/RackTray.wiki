@@ -85,4 +85,4 @@ If your Docker host shares HandBrake's `/config` directory over SMB/NFS:
 3. Click **Test HandBrake** → **Save Settings**.
 
 ---
-← [Disc Ripper (ARM) Setup](Disc-Ripper-ARM-Setup) · Next: [Music / Project Offload](Music-Project-Offload) →
+← [Disc Ripper (ARM) Setup](Disc-Ripper-ARM-Setup) · Next: [One-Way Folder Backup](One-Way-Folder-Backup) →
