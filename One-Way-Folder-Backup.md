@@ -16,18 +16,20 @@ Open RackTray → **Settings** → **Folder Backup (rsync)**:
 
 #### Option A: SSH Target
 Ideal for syncing directly to a Proxmox host, TrueNAS, Unraid, or Linux NAS over SSH:
-- **SSH Destination:** `user@host:/remote/path/` *(e.g., `user@nas.local:/mnt/tank/backups/`)*
-- **SSH Port:** `22` *(or custom port)*
-- **SSH Key *(optional)*:** Path to your private key (e.g., `~/.ssh/id_ed25519`). Make sure passwordless SSH key login works from your Mac (`ssh-copy-id`) since transfers run non-interactively.
+- **SSH Host:** **User** (`root` pre-filled) `@` **IP / Hostname** (`192.168.1.x` or `nas.local`)
+- **Remote Folder Path:** Pre-filled as `/mnt/backups/` (update to your destination directory)
+- **Advanced Options *(optional)*:**
+  - **SSH Port:** `22` *(or custom port)*
+  - **SSH Key *(optional)*:** Path to your private key (e.g., `~/.ssh/id_ed25519`). Make sure passwordless SSH key login works from your Mac (`ssh-copy-id`) since transfers run non-interactively.
 
 #### Option B: Mounted SMB Target
 Ideal for macOS Finder-mounted SMB/AFP/NFS volumes:
-- Mount your share in Finder (`⌘K` → `smb://nas.local/Backups`).
+- Mount your share in Finder (`⌘K` → `smb://192.168.1.x/Backups`).
 - **Mounted SMB Destination Folder:** Click **Choose…** and pick the folder under `/Volumes/...` (e.g., `/Volumes/Backups/Folder/`).
 - Before starting, RackTray verifies that the `/Volumes/<Share>` mount exists so it will never accidentally write into an empty local `/Volumes` directory if the share isn't mounted.
 
 ### 3. Verify the Command Preview
-Check the **COMMAND PREVIEW (STRICT ONE-WAY)** box at the bottom of the Folder Backup settings card—it shows the exact `rsync -avh --progress ...` command RackTray will execute.
+Check **Advanced Options** in the Folder Backup settings card to inspect **COMMAND PREVIEW (STRICT ONE-WAY)**—it shows the exact `rsync -avh --progress ...` command RackTray will execute.
 
 Click **Save Settings**.
 

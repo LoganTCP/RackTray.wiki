@@ -9,9 +9,9 @@ RackTray keeps non-sensitive settings in a permanent external JSON file outside 
 | Proxmox API Token Secret | **macOS Keychain** (`kSecClassGenericPassword`, service `com.racktray.hud`) |
 | Optional ARM API Key | **macOS Keychain** |
 | Optional HandBrake API Key | **macOS Keychain** |
-| Host URLs, Node Name, Token ID, LXC watch list, SSH paths, visible modules, popover size, poll interval | **`~/Library/Application Support/RackTray/config.json`** |
+| Host URLs, Node Name, Token ID, LXC watch list, SSH paths, visible modules, theme/custom colors, desktop widget layout, popover size, poll interval | **`~/Library/Application Support/RackTray/config.json`** |
 
-Secrets are never written to `config.json`, `UserDefaults`, logs, or project files. Click **Reveal Config** under **Settings → General** to open `config.json` in Finder for easy inspection or backup.
+Secrets are never written to `config.json`, `UserDefaults`, logs, or project files. Click **Reveal Config** under **Settings → General** to open `config.json` in Finder for easy inspection or backup. RackTray uses a resilient per-field JSON decoder so a hand-edited typo (for example, an invalid `themePreset` name) falls back safely without ever resetting your server settings.
 
 > **Automatic Migration:** Upgrading from earlier `v1.0.x` / `v1.1.x` builds (or legacy `Proxmon` builds) automatically migrates your existing `UserDefaults` preferences into `config.json` and reads legacy Keychain entries seamlessly.
 
@@ -21,10 +21,11 @@ When **Allow self-signed TLS certificates** is enabled for Proxmox (or ARM / Han
 
 ## Native macOS Notifications
 
-RackTray fires native macOS notifications for:
-- ARM disc rip completions
-- Separate HandBrake encode completions
-- One-way folder backup completions
+All notification controls live together under **Settings → Notifications**:
+- **Notify on ARM disc rip completion**
+- **Notify on HandBrake encode completion**
+- **Notify when folder backup completes**
+- **Test Notification** button to verify delivery immediately
 
 ### Bundled `RackTray.app` vs. `swift run`
 - **When running `RackTray.app` *(recommended)*:** Uses Apple's native **`UNUserNotificationCenter`** with full app identity (`com.racktray.hud`) and a foreground presentation delegate so banners and sounds still deliver while RackTray's popover is open.

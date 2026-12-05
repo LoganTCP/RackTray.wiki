@@ -2,10 +2,10 @@
 
 RackTray connects to your Proxmox VE server using a read-only **API Token** over HTTPS.
 
-## Step 1: Gather Your Host URL & Node Name
+## Step 1: Gather Your Host IP & Node Name
 
-1. Open your Proxmox VE web UI in a browser (typically `https://<proxmox-ip>:8006`).
-2. **Host URL:** Copy the base URL including `:8006` (for example `https://192.168.1.10:8006` or `https://pve.local:8006`).
+1. Open your Proxmox VE web UI in a browser (typically `https://192.168.1.x:8006`).
+2. **Host Address:** Note your Proxmox IP address or hostname (LAN or Tailscale) and port (`8006` by default).
 3. **Node Name *(optional)*:** Note the server name directly under **Datacenter** in the left sidebar (commonly `pve`). You can leave this blank in RackTray to auto-detect your primary online node.
 
 ## Step 2: Create an API Token in Proxmox VE
@@ -33,16 +33,17 @@ RackTray connects to your Proxmox VE server using a read-only **API Token** over
    - **Propagate:** Checked
 4. Click **Add**.
 
-## Step 4: Enter Credentials in RackTray Settings
+## Step 4: Enter Credentials in RackTray Settings (or Setup Wizard)
 
 1. Open RackTray → **Settings** → **Proxmox VE**.
 2. Fill in:
-   - **Host URL:** `https://192.168.1.10:8006`
-   - **Node Name:** `pve` *(or leave blank)*
+   - **Proxmox Host:** Protocol (`HTTPS`), **IP / Hostname** (`192.168.1.x`), and **Port** (`8006` pre-filled).
    - **API Token ID:** `root@pam!racktray`
    - **API Token Secret:** Paste your secret UUID *(stored securely in macOS Keychain)*
    - **Watched LXC Names:** Comma-separated names to pin on the HUD (defaults to `Jellyfin, Nginx, Portainer`). Matching is case-insensitive substring—e.g. `Nginx` matches `nginx-proxy-manager`.
-   - **Allow self-signed TLS certificates:** Leave **ON** if you use Proxmox's default self-signed certificate; turn **OFF** if you use a trusted Let's Encrypt / CA certificate. *(When enabled, TLS trust override is strictly scoped to your configured Proxmox host.)*
+   - **Advanced Options *(optional)*:**
+     - **Node Name:** `pve` *(or leave blank to auto-detect)*
+     - **Allow self-signed TLS certificates:** Leave **ON** if you use Proxmox's default self-signed certificate; turn **OFF** if you use a trusted Let's Encrypt / CA certificate. *(When enabled, TLS trust override is strictly scoped to your configured Proxmox host.)*
 3. Click **Test Connection** — you should see a green confirmation with your node name, latency in `ms`, LXC count, and ZFS pool count.
 4. Click **Save Settings**.
 
@@ -58,4 +59,4 @@ RackTray connects to your Proxmox VE server using a read-only **API Token** over
 - **ZFS Pools Missing:** Ensure the node uses ZFS and that the API token has `Sys.Audit` (included in `PVEAuditor`). Non-ZFS nodes gracefully omit the ZFS section.
 
 ---
-← [Getting Started](Getting-Started) · Next: [Disc Ripper (ARM) Setup](Disc-Ripper-ARM-Setup) →
+← [Themes & Desktop Widget](Themes-and-Desktop-Widget) · Next: [Disc Ripper (ARM) Setup](Disc-Ripper-ARM-Setup) →

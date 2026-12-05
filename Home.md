@@ -1,22 +1,23 @@
 # RackTray Wiki
 
-Welcome to the **RackTray** documentation! RackTray is a native macOS menu bar HUD for monitoring your Proxmox VE host, Automatic Ripping Machine (ARM) / HandBrake media pipeline, and safe one-way folder backups.
+Welcome to the **RackTray** documentation! RackTray is a native macOS Tahoe-style menu bar HUD and desktop glass widget for monitoring your Proxmox VE host, Automatic Ripping Machine (ARM) / HandBrake media pipeline, and safe one-way folder backups.
 
 ## Guides
 
 | Guide | What You'll Configure |
 | --- | --- |
-| **[Getting Started](Getting-Started)** | Installing via `.dmg`, Gatekeeper first-launch, right-click menu, Demo Mode, resizable popover, module toggles, and Start at Login |
-| **[Proxmox VE Setup](Proxmox-VE-Setup)** | Host URL, node auto-discovery, API Tokens (`PVEAuditor`), self-signed TLS, watched LXCs, and ZFS resilver status |
+| **[Getting Started](Getting-Started)** | Installing via `.dmg`, First-Time Setup Wizard, Gatekeeper first-launch, right-click menu, Demo Mode, resizable popover, module toggles, and Start at Login |
+| **[Themes & Desktop Widget](Themes-and-Desktop-Widget)** | 6 built-in themes, Custom color pickers & `config.json` per-module hex overrides, Light/Dark/System appearance, 9 menu bar icons, and the Desktop Glass Widget |
+| **[Proxmox VE Setup](Proxmox-VE-Setup)** | Split Host/Port inputs, node auto-discovery, API Tokens (`PVEAuditor`), self-signed TLS, watched LXCs, and ZFS resilver status |
 | **[Disc Ripper (ARM) Setup](Disc-Ripper-ARM-Setup)** | Polling ARM's JSON API or log file on a Raspberry Pi or homelab server |
 | **[Separate HandBrake Server](Separate-HandBrake-Server)** | Connecting a separate HandBrake server (e.g., `jlesage/handbrake` Docker on Proxmox) via SSH/Docker, HTTP, or Log File |
 | **[One-Way Folder Backup](One-Way-Folder-Backup)** | Setting up safe one-way `rsync -avh --progress` backups (strictly without `--delete`) to SSH or SMB targets |
-| **[Notifications & Security](Notifications-and-Security)** | Permanent external `config.json`, macOS Keychain secret storage, scoped TLS trust, and Notification Center behavior |
-| **[Roadmap](Roadmap)** | Completed milestones & future ideas |
+| **[Notifications & Security](Notifications-and-Security)** | Dedicated Notifications settings, permanent external `config.json`, macOS Keychain secret storage, scoped TLS trust, and Notification Center behavior |
+| **[Roadmap](Roadmap)** | Completed milestones & planned releases |
 
 ## Quick Architecture Overview
 
-RackTray runs quietly in your macOS menu bar (`LSUIElement = true`) and polls only the modules you keep enabled:
+RackTray runs quietly in your macOS menu bar (`LSUIElement = true`)—plus an optional Tahoe Desktop Glass Widget—and polls only the modules you keep enabled:
 
 - **Proxmox VE** ← HTTPS REST API (`/api2/json/nodes/...`) with `PVEAPIToken`
 - **ARM Ripper** ← HTTP JSON (`/json?mode=joblist`) or local/mounted log file

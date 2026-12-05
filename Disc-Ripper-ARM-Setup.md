@@ -13,12 +13,14 @@ ARM exposes an active job list JSON endpoint out of the box on its web UI port (
    curl "http://<arm-host-ip>:8080/json?mode=joblist"
    ```
    You should receive a JSON response (e.g. `{"success": true, "results": {...}}`).
-2. In RackTray → **Settings** → **Disc Ripper / ARM Ripper**:
+2. In RackTray → **Settings** → **ARM Ripper & HandBrake**:
    - Select **ARM Endpoint**.
-   - **ARM JSON Endpoint URL:** `http://<arm-host-ip>:8080/json?mode=joblist`
-   - **Optional API Key:** Only needed if you put ARM behind an authenticating reverse proxy (sent as both `Authorization: Bearer <key>` and `X-API-Key: <key>`, stored in macOS Keychain).
-   - **Allow self-signed TLS:** Toggle **ON** if you reach ARM over HTTPS with a self-signed certificate.
-   - **Notify on ARM disc rip completion:** Toggle **ON** to receive macOS notifications when a job finishes.
+   - **ARM Server:** Choose **Protocol** (`HTTP`), enter your **IP / Hostname** (`192.168.1.x` or Tailscale address), and confirm **Port** (`8080` pre-filled).
+   - **Advanced Options *(optional)*:**
+     - **Endpoint Path:** Pre-filled as `/json?mode=joblist`.
+     - **Optional API Key:** Only needed if you put ARM behind an authenticating reverse proxy (sent as both `Authorization: Bearer <key>` and `X-API-Key: <key>`, stored in macOS Keychain).
+     - **Allow self-signed TLS:** Toggle **ON** if you reach ARM over HTTPS with a self-signed certificate.
+   - Manage completion alerts under **Settings → Notifications** (**Notify on ARM disc rip completion**).
 3. Click **Save Settings**.
 
 ### Supported JSON Fields
