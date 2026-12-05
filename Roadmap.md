@@ -14,7 +14,7 @@
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
 ## Planned Next (`v1.4.0` — Functional Update)
-- [ ] **Dedicated Native Settings Window (with Sidebar Jump Navigation):** Replace the in-popover Settings view with a proper macOS Settings window featuring standard traffic-light controls, a native top-left macOS application menu bar (`Close Window ⌘W`, etc.), and a sidebar whose section links smoothly snap/scroll directly to each module inside the unified settings pane.
+- [ ] **Dedicated Native Settings Window (with Sidebar Jump Navigation & About Section):** Replace the in-popover Settings view with a proper macOS Settings window featuring standard traffic-light controls, a native top-left macOS application menu bar (`Close Window ⌘W`, plus **Help → About RackTray**), a sidebar whose section links smoothly snap/scroll directly to each module inside the unified settings pane, and an **About** section.
 - [ ] **Multi-Node Proxmox VE Support:** Switch between or monitor multiple Proxmox cluster nodes seamlessly.
 - [ ] **Opt-In Proxmox LXC & Node Power Actions:** Quick **Start / Stop / Restart** controls for LXC containers and **Shutdown / Restart** actions for Proxmox nodes (opt-in with confirmation prompts for tokens granted `VM.PowerMgmt` / `Sys.PowerMgmt`).
 - [ ] **Module Web GUI & Finder Shortcuts:**
@@ -24,6 +24,10 @@
 - [ ] **Scheduled / Automatic Folder Backups:** Configurable recurring backup schedule (e.g. hourly, daily, or weekly) for the one-way `rsync` Folder Backup module, running quietly in the background with optional completion notifications.
 
 ## Ideas for Future Releases
+- [ ] **Automatic App Updates (Dedicated Updates Settings Section):**
+  - New **Updates** section in Settings with toggles to **Check for updates on start** *(enabled by default)* and **Automatically download and install** *(disabled by default)*, plus a manual **Check for Updates** button.
+  - Native macOS notification when a new release is available—clicking the notification opens the **Updates** section showing the **current version**, **new version**, and an **Install** button.
+  - **Help → Check for Updates…** in the macOS menu bar jumping straight to the Updates section.
 - [ ] Optional Homebrew Cask formula (`brew install --cask racktray`)
 
 ---
