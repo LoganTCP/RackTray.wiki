@@ -1,5 +1,10 @@
 # RackTray Roadmap
 
+## Completed in `v1.4.1` — Minor: Exclusions in File Sync
+- [x] **Excluded Files & Folders (`--exclude`) in Folder Backup:** Customizable `rsync` exclude rules in **Settings → Folder Backup** with **Browse…** picker (anchored relative to Source Folder), one-click **`+ macOS Home Defaults`** preset, and automatic `--no-specials --no-devices` flags.
+- [x] **Trouble-File Detection & One-Click `Exclude & Retry`:** Parses macOS `openrsync` and GNU `rsync` `stderr` to surface unreadable/vanished paths right on the Folder Backup card with one-click **`Exclude & Retry`** / **`Exclude Skipped`**, collapsible error logs, and amber partial-completion reporting for exit codes `23`/`24`.
+- [x] **Active Transfer Connection Settings Lock:** Locks Source Folder, Target Type, SSH Host/Path/Port/Key, and Mounted SMB Destination settings while a backup is running so an active transfer can't be accidentally broken.
+
 ## Completed in `v1.4.0` — Functional Update
 - [x] **Dedicated Native Settings Window (with Sidebar Jump Navigation, Search & About Section):** Replaced the in-popover Settings view with a proper macOS Settings window featuring standard traffic-light controls, a native top-left macOS application menu bar (`Close Window ⌘W`, plus **Help → About RackTray**), automatic Dock icon cleanup on close, sidebar jump navigation, built-in **Settings Search**, inline module visibility switches, and an **About** section.
 - [x] **Multi-Node Proxmox VE Support:** Automatically discovers Proxmox cluster nodes with an interactive node switcher in the HUD.
@@ -23,7 +28,7 @@
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
 ## Planned Next (`v1.5.0`)
-- [ ] **Folder Backup — Explicit One-Time Server Cleanup:** Accessible from a small `•••` dropdown menu next to **Back Up** on the main tray Folder Backup card. Runs a one-time cleanup pass to remove files on the remote backup server that no longer exist on your Mac (while normal manual and scheduled backups remain strictly one-way without `--delete`), guarded by an **"Are you sure?"** confirmation prompt and streaming live transfer status/logs just like a normal backup.
+- [ ] **Folder Backup — Explicit One-Time Server Cleanup:** Accessible from a small `•••` dropdown menu next to **Back Up** on the main tray Folder Backup card. Runs a one-time `rsync --delete --delete-excluded` cleanup pass to remove both files on the remote backup server that no longer exist on your Mac and any stale copies of excluded folders already on the server (while normal manual and scheduled backups remain strictly one-way without `--delete`), guarded by an **"Are you sure?"** confirmation prompt and streaming live transfer status/logs just like a normal backup.
 - [ ] **Folder Backup — Missed Scheduled Backup Catch-Up & Notification:**
   - Option under **Settings → Folder Backup → Automatic Schedule** to **Run missed backup on wake / next launch**, automatically catching up a scheduled backup missed while your Mac was powered off or asleep as soon as it's back online.
   - Separate, toggleable macOS notification (independent from the backup-completed notification) letting you know when RackTray picks up a missed scheduled transfer.

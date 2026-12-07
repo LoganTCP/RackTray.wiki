@@ -32,26 +32,34 @@ Ideal for macOS Finder-mounted SMB/AFP/NFS volumes:
 ### 3. Automatic Backup Schedule *(Optional)*
 Under **Settings → Folder Backup**, enable **Automatic Schedule** to run your one-way `rsync` backup quietly in the background on an **Hourly**, **Daily** (at a chosen time), or **Weekly** (on a chosen weekday & time) schedule. The HUD card displays a live schedule pill with the next run summary.
 
-### 4. Quick Finder & SMB Shortcuts
+### 4. Excluded Files & Folders (`--exclude`)
+Under **Settings → Folder Backup → Excluded Files & Folders**, you can skip unreadable, protected, or unwanted paths during sync:
+- Type any `rsync` pattern (e.g., `/Library/`, `*.tmp`, `node_modules/`) and click **Add**, or click **Browse…** to pick a file/folder (paths inside your Source Folder are automatically anchored with a leading `/`).
+- Click **`+ macOS Home Defaults`** for a one-click preset covering common TCC-protected `~/Library` directories (`CallHistoryTransactions`, `Safari`, `Mail`, `Messages`, `Caches`, `CloudStorage`, `.Trash`, `.DS_Store`, etc.) when backing up `~`.
+- RackTray automatically passes `--no-specials --no-devices` so macOS Unix sockets and special files don't abort transfers.
+- If `rsync` encounters unreadable or vanished files during a run, the **Folder Backup** card highlights the trouble paths with one-click **`Exclude & Retry`** or **`Exclude Skipped`** actions plus a collapsible error log.
+
+### 5. Quick Finder & SMB Shortcuts
 - Click the top-right **Folder** icon (or the source path row) on the **Folder Backup** card to open your local source folder in Finder.
 - Click the top-right **Drive / SMB** icon (or the SMB destination path row) to open your mounted SMB target in Finder—or, in SSH mode with the companion SMB checkbox enabled, mount and open your configured `smb://...` share.
 
-### 5. Verify the Command Preview
-Check **Advanced Options** in the Folder Backup settings card to inspect **COMMAND PREVIEW (STRICT ONE-WAY)**—it shows the exact `rsync -avh --progress ...` command RackTray will execute.
+### 6. Verify the Command Preview
+Check **Advanced Options** in the Folder Backup settings card to inspect **COMMAND PREVIEW (STRICT ONE-WAY)**—it shows the exact `rsync -avh --progress --no-specials --no-devices ...` command RackTray will execute.
 
 Click **Save Settings**.
 
 ## Running & Monitoring Backups
 
 1. On the HUD Dashboard, click **Back Up** to begin transferring.
-2. While running, RackTray streams live `openrsync` progress right inside the popover:
+2. While a transfer is active, **Settings → Folder Backup** automatically locks your connection and path fields (Source Folder, Target Type, SSH Host/Path/Port/Key, and SMB Destination) with a quick **Stop** button so an in-progress transfer can't be broken by accident.
+3. While running, RackTray streams live `openrsync` progress right inside the popover:
    - Current file name being copied
    - Per-file progress bar & bytes transferred
    - Instantaneous transfer speed (e.g., `48.20MB/s`) and ETA
    - Running count of files transferred
-   - Click **Log** to toggle a collapsible live output drawer of recent `rsync` lines
-3. Click **Stop** anytime to safely cancel (`SIGTERM`) an in-progress transfer.
-4. When finished, RackTray shows the transfer summary + timestamp and (if enabled) fires a native macOS completion notification.
+   - Click **Log** to toggle a collapsible live output drawer of recent `rsync` lines (including warnings)
+4. Click **Stop** anytime to safely cancel (`SIGTERM`) an in-progress transfer.
+5. When finished, RackTray shows the transfer summary + timestamp (or an amber partial-completion summary with expandable skipped paths if any files were skipped) and, if enabled, fires a native macOS completion notification.
 
 ---
 ← [Separate HandBrake Server](Separate-HandBrake-Server) · Next: [Notifications & Security](Notifications-and-Security) →
