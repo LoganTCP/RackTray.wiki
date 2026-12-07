@@ -25,7 +25,14 @@ All notification controls live together under **Settings → Notifications**:
 - **Notify on ARM disc rip completion**
 - **Notify on HandBrake encode completion**
 - **Notify when folder backup completes**
+- **Notify when catching up on a missed scheduled backup**
 - **Test Notification** button to verify delivery immediately
+
+## Automatic App Updates
+
+Under **Settings → Updates** (or **Help → Check for Updates…**), RackTray checks official GitHub Releases for newer versions:
+- **Check for updates on start** *(enabled by default)* — sends a clickable macOS notification when a new release is available, opening **Settings → Updates** with release notes and an **Install** button.
+- **Automatically download and install updates** *(disabled by default)* — downloads the universal `.dmg` over HTTPS (restricted to GitHub domains), verifies its **SHA-256** checksum, replaces `RackTray.app` with rollback protection, and relaunches automatically.
 
 ### Bundled `RackTray.app` vs. `swift run`
 - **When running `RackTray.app` *(recommended)*:** Uses Apple's native **`UNUserNotificationCenter`** with full app identity (`com.racktray.hud`) and a foreground presentation delegate so banners and sounds still deliver while RackTray's popover is open.

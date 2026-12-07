@@ -1,5 +1,11 @@
 # RackTray Roadmap
 
+## Completed in `v1.5.0` — Cleanup, Catch-Up & Auto-Updates
+- [x] **Folder Backup — Explicit One-Time Server Cleanup:** Added a `•••` dropdown menu next to **Back Up** on the main tray Folder Backup card with **Clean Up Server Copy…**, guarded by a native confirmation prompt. Runs a one-time `rsync --delete --delete-excluded` pass to remove files deleted from your Mac and stale server copies of excluded folders while keeping `--exclude` rules active and keeping normal/scheduled backups strictly one-way.
+- [x] **Folder Backup — Missed Scheduled Backup Catch-Up & Notification:** Added **Run missed backup on wake / next launch** under **Settings → Folder Backup → Automatic Schedule** plus a separate **Notify when catching up on a missed scheduled backup** toggle under **Settings → Notifications**.
+- [x] **Folder Backup — Total Progress & Menu Bar Badge:** Added a stacked **Total Progress** bar (`checked/total` + overall `%`) above the **Current File** progress bar and updated the menu bar percentage badge to reflect overall transfer progress.
+- [x] **Automatic App Updates (Dedicated Updates Settings Section):** Added **Settings → Updates** with **Check for updates on start** *(on by default)*, **Automatically download and install updates** *(off by default)*, manual **Check for Updates**, SHA-256 verified DMG installation + relaunch, clickable update notifications, and **Help → Check for Updates…**.
+
 ## Completed in `v1.4.1` — Minor: Exclusions in File Sync
 - [x] **Excluded Files & Folders (`--exclude`) in Folder Backup:** Customizable `rsync` exclude rules in **Settings → Folder Backup** with **Browse…** picker (anchored relative to Source Folder), one-click **`+ macOS Home Defaults`** preset, and automatic `--no-specials --no-devices` flags.
 - [x] **Trouble-File Detection & One-Click `Exclude & Retry`:** Parses macOS `openrsync` and GNU `rsync` `stderr` to surface unreadable/vanished paths right on the Folder Backup card with one-click **`Exclude & Retry`** / **`Exclude Skipped`**, collapsible error logs, and amber partial-completion reporting for exit codes `23`/`24`.
@@ -26,16 +32,6 @@
 - [x] **Built-In "Start at Login" Checkbox:** Native macOS Login Item toggle (`SMAppService.mainApp`) right in Settings → General.
 - [x] **Update-Safe Persistent `config.json`:** External JSON config in `~/Library/Application Support/RackTray/config.json` that survives updates.
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
-
-## Planned Next (`v1.5.0`)
-- [ ] **Folder Backup — Explicit One-Time Server Cleanup:** Accessible from a small `•••` dropdown menu next to **Back Up** on the main tray Folder Backup card. Runs a one-time `rsync --delete --delete-excluded` cleanup pass to remove both files on the remote backup server that no longer exist on your Mac and any stale copies of excluded folders already on the server (while normal manual and scheduled backups remain strictly one-way without `--delete`), guarded by an **"Are you sure?"** confirmation prompt and streaming live transfer status/logs just like a normal backup.
-- [ ] **Folder Backup — Missed Scheduled Backup Catch-Up & Notification:**
-  - Option under **Settings → Folder Backup → Automatic Schedule** to **Run missed backup on wake / next launch**, automatically catching up a scheduled backup missed while your Mac was powered off or asleep as soon as it's back online.
-  - Separate, toggleable macOS notification (independent from the backup-completed notification) letting you know when RackTray picks up a missed scheduled transfer.
-- [ ] **Automatic App Updates (Dedicated Updates Settings Section):**
-  - New **Updates** section in Settings with toggles to **Check for updates on start** *(enabled by default)* and **Automatically download and install** *(disabled by default)*, plus a manual **Check for Updates** button.
-  - Native macOS notification when a new release is available—clicking the notification opens the **Updates** section showing the **current version**, **new version**, and an **Install** button.
-  - **Help → Check for Updates…** in the macOS menu bar jumping straight to the Updates section.
 
 ## Ideas for Future Releases
 - [ ] Optional Homebrew Cask formula (`brew install --cask racktray`)

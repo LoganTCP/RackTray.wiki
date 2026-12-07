@@ -32,6 +32,8 @@ Ideal for macOS Finder-mounted SMB/AFP/NFS volumes:
 ### 3. Automatic Backup Schedule *(Optional)*
 Under **Settings → Folder Backup**, enable **Automatic Schedule** to run your one-way `rsync` backup quietly in the background on an **Hourly**, **Daily** (at a chosen time), or **Weekly** (on a chosen weekday & time) schedule. The HUD card displays a live schedule pill with the next run summary.
 
+- **Run missed backup on wake / next launch:** Enable this toggle to automatically catch up on a scheduled backup that was missed while your Mac was asleep or RackTray was closed (waits briefly after wake for network/SMB shares to reconnect). You can also enable a separate **Notify when catching up on a missed scheduled backup** alert under **Settings → Notifications**.
+
 ### 4. Excluded Files & Folders (`--exclude`)
 Under **Settings → Folder Backup → Excluded Files & Folders**, you can skip unreadable, protected, or unwanted paths during sync:
 - Type any `rsync` pattern (e.g., `/Library/`, `*.tmp`, `node_modules/`) and click **Add**, or click **Browse…** to pick a file/folder (paths inside your Source Folder are automatically anchored with a leading `/`).
@@ -53,13 +55,20 @@ Click **Save Settings**.
 1. On the HUD Dashboard, click **Back Up** to begin transferring.
 2. While a transfer is active, **Settings → Folder Backup** automatically locks your connection and path fields (Source Folder, Target Type, SSH Host/Path/Port/Key, and SMB Destination) with a quick **Stop** button so an in-progress transfer can't be broken by accident.
 3. While running, RackTray streams live `openrsync` progress right inside the popover:
-   - Current file name being copied
-   - Per-file progress bar & bytes transferred
-   - Instantaneous transfer speed (e.g., `48.20MB/s`) and ETA
-   - Running count of files transferred
+   - **Total Progress** bar (`checked/total` items + overall percentage, also shown in the menu bar badge)
+   - **Current File** name, per-file progress bar, bytes transferred, instantaneous transfer speed (e.g., `48.20MB/s`), and ETA
+   - Running count of files transferred (and removed items during a cleanup pass)
    - Click **Log** to toggle a collapsible live output drawer of recent `rsync` lines (including warnings)
 4. Click **Stop** anytime to safely cancel (`SIGTERM`) an in-progress transfer.
 5. When finished, RackTray shows the transfer summary + timestamp (or an amber partial-completion summary with expandable skipped paths if any files were skipped) and, if enabled, fires a native macOS completion notification.
+
+## Explicit One-Time Server Cleanup (`•••` Menu)
+
+While normal manual and scheduled backups are **always strictly one-way** (never passing `--delete`), you can run an explicit one-time cleanup when you want your server copy to mirror deletions or newly added exclusions:
+
+1. Click the **`•••`** button next to **Back Up** on the **Folder Backup** card and choose **Clean Up Server Copy…**.
+2. Confirm the native macOS warning dialog (which shows the exact destination and excluded pattern count).
+3. RackTray runs a one-time `rsync --delete --delete-excluded` pass—keeping all `--exclude` patterns active on your Mac so protected folders don't abort, while removing files deleted from your Mac and stale server copies of excluded folders. Live total/file progress, logs, and **Stop** work just like a normal backup.
 
 ---
 ← [Separate HandBrake Server](Separate-HandBrake-Server) · Next: [Notifications & Security](Notifications-and-Security) →
