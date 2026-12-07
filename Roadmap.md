@@ -22,11 +22,14 @@
 - [x] **Update-Safe Persistent `config.json`:** External JSON config in `~/Library/Application Support/RackTray/config.json` that survives updates.
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
-## Planned Next / Ideas for Future Releases
+## Planned Next (`v1.5.0`)
+- [ ] **Folder Backup — Explicit Server Cleanup Button:** Add an explicit **Clean Up** action (separate from normal one-way backups, which remain strictly without `--delete`) to remove files on the remote backup server that no longer exist on your Mac, guarded by an **"Are you sure?"** confirmation prompt before deleting anything.
 - [ ] **Automatic App Updates (Dedicated Updates Settings Section):**
   - New **Updates** section in Settings with toggles to **Check for updates on start** *(enabled by default)* and **Automatically download and install** *(disabled by default)*, plus a manual **Check for Updates** button.
   - Native macOS notification when a new release is available—clicking the notification opens the **Updates** section showing the **current version**, **new version**, and an **Install** button.
   - **Help → Check for Updates…** in the macOS menu bar jumping straight to the Updates section.
+
+## Ideas for Future Releases
 - [ ] Optional Homebrew Cask formula (`brew install --cask racktray`)
 
 ---
