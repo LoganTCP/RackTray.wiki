@@ -24,6 +24,9 @@
 
 ## Planned Next (`v1.5.0`)
 - [ ] **Folder Backup — Explicit One-Time Server Cleanup:** Accessible from a small `•••` dropdown menu next to **Back Up** on the main tray Folder Backup card. Runs a one-time cleanup pass to remove files on the remote backup server that no longer exist on your Mac (while normal manual and scheduled backups remain strictly one-way without `--delete`), guarded by an **"Are you sure?"** confirmation prompt and streaming live transfer status/logs just like a normal backup.
+- [ ] **Folder Backup — Missed Scheduled Backup Catch-Up & Notification:**
+  - Option under **Settings → Folder Backup → Automatic Schedule** to **Run missed backup on wake / next launch**, automatically catching up a scheduled backup missed while your Mac was powered off or asleep as soon as it's back online.
+  - Separate, toggleable macOS notification (independent from the backup-completed notification) letting you know when RackTray picks up a missed scheduled transfer.
 - [ ] **Automatic App Updates (Dedicated Updates Settings Section):**
   - New **Updates** section in Settings with toggles to **Check for updates on start** *(enabled by default)* and **Automatically download and install** *(disabled by default)*, plus a manual **Check for Updates** button.
   - Native macOS notification when a new release is available—clicking the notification opens the **Updates** section showing the **current version**, **new version**, and an **Install** button.
