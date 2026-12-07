@@ -6,12 +6,12 @@ Welcome to the **RackTray** documentation! RackTray is a native macOS Tahoe-styl
 
 | Guide | What You'll Configure |
 | --- | --- |
-| **[Getting Started](Getting-Started)** | Installing via `.dmg`, First-Time Setup Wizard, Gatekeeper first-launch, right-click menu, Demo Mode, resizable popover, module toggles, and Start at Login |
+| **[Getting Started](Getting-Started)** | Installing via `.dmg`, First-Time Setup Wizard, Dedicated Settings Window & Search, Quick Shortcuts Bar, Gatekeeper first-launch, right-click menu, Demo Mode, resizable popover, inline module toggles, and Start at Login |
 | **[Themes & Desktop Widget](Themes-and-Desktop-Widget)** | 6 built-in themes, Custom color pickers & `config.json` per-module hex overrides, Light/Dark/System appearance, 9 menu bar icons, and the Desktop Glass Widget |
-| **[Proxmox VE Setup](Proxmox-VE-Setup)** | Split Host/Port inputs, node auto-discovery, API Tokens (`PVEAuditor`), self-signed TLS, watched LXCs, and ZFS resilver status |
-| **[Disc Ripper (ARM) Setup](Disc-Ripper-ARM-Setup)** | Polling ARM's JSON API or log file on a Raspberry Pi or homelab server |
-| **[Separate HandBrake Server](Separate-HandBrake-Server)** | Connecting a separate HandBrake server (e.g., `jlesage/handbrake` Docker on Proxmox) via SSH/Docker, HTTP, or Log File |
-| **[One-Way Folder Backup](One-Way-Folder-Backup)** | Setting up safe one-way `rsync -avh --progress` backups (strictly without `--delete`) to SSH or SMB targets |
+| **[Proxmox VE Setup](Proxmox-VE-Setup)** | Multi-node cluster switcher, API Tokens (`PVEAuditor`), opt-in LXC & Node power actions (`VM.PowerMgmt` / `Sys.PowerMgmt`), Web GUI shortcut, self-signed TLS, watched LXCs, and ZFS resilver status |
+| **[Disc Ripper (ARM) Setup](Disc-Ripper-ARM-Setup)** | Polling ARM's JSON API or log file on a Raspberry Pi or homelab server, Test ARM button, and Web GUI shortcut |
+| **[Separate HandBrake Server](Separate-HandBrake-Server)** | Connecting a separate HandBrake server (e.g., `jlesage/handbrake` Docker on Proxmox) via SSH/Docker, HTTP, or Log File, plus optional Web GUI shortcut |
+| **[One-Way Folder Backup](One-Way-Folder-Backup)** | Safe one-way `rsync -avh --progress` backups (strictly without `--delete`) to SSH or SMB targets, automatic schedules, spaces-in-path support, and Finder / SMB mount shortcuts |
 | **[Notifications & Security](Notifications-and-Security)** | Dedicated Notifications settings, permanent external `config.json`, macOS Keychain secret storage, scoped TLS trust, and Notification Center behavior |
 | **[Roadmap](Roadmap)** | Completed milestones & planned releases |
 

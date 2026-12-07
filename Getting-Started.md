@@ -40,16 +40,18 @@ RackTray runs strictly in your menu bar without cluttering the Dock:
 | `arrow.triangle.2.circlepath.circle.fill` + `%` | Active one-way folder backup transfer in progress |
 | `exclamationmark.triangle.fill` | ZFS pool alert (`DEGRADED`, `FAULTED`, active resilver, or I/O errors) |
 
-## 4. Visible Modules & Resizable Popover
+## 4. Native Settings Window, Quick Shortcuts & Resizable Popover
 
-- **Show / Hide Modules:** Open **Settings → Visible Modules** to toggle **Proxmox VE Node Status**, **ARM Disc Ripper**, **HandBrake Server**, and **One-Way Folder Backup (rsync)** independently. Hidden modules are removed from the HUD and paused from background polling.
+- **Dedicated macOS Settings Window:** Clicking the **Gear** button (or right-clicking the menu bar icon → **Settings…**) opens a standard macOS Settings window with traffic-light controls, a native top-left application menu bar (**File → Close Window `⌘W`**, **Help → About RackTray**), sidebar jump navigation, built-in **Settings Search**, and an **About** section. Closing the Settings window returns RackTray immediately to menu-bar-only mode (no lingering Dock icon).
+- **Inline Show / Hide Modules:** Every module section in Settings (**Additional Shortcuts**, **Proxmox VE**, **ARM Ripper**, **HandBrake Server**, and **Folder Backup**) has a **Shown / Hidden** switch right in its header. Hidden modules are removed from the HUD and paused from background polling.
+- **Additional Shortcuts Bar:** Pin up to **10** glass icon tiles at the top of the HUD to open your favorite homelab web apps and dashboards in your default browser. Each shortcut supports an auto-fetched website favicon, a built-in SF Symbol icon, or a custom image file (pre-seeded on first launch with RackTray's GitHub page).
 - **Auto-Fit & Manual Resize:** By default, RackTray auto-fits its popover height so all enabled modules display without scrolling. Drag the subtle **bottom-right corner grip** to resize width (`380–620pt`) and height (`380–920pt`)—your preferred size saves automatically to `config.json`. Double-click the grip (or right-click the menu bar icon → **Reset Popover Size**) to return to auto-fit.
 
 ## 5. Preview Immediately with Demo Mode
 
-1. Click the RackTray menu bar icon → click the **Gear** button (top-right).
-2. Scroll to **General** and toggle **Demo Mode** **ON**.
-3. Switch back to the Dashboard (`<` button) to preview sample CPU/RAM gauges, LXC container badges, a ZFS resilver banner, and live ARM / HandBrake progress.
+1. Click the RackTray menu bar icon → click the **Gear** button (top-right) to open **RackTray Settings**.
+2. Click **General** in the sidebar and toggle **Demo Mode** **ON** → click **Save Settings** (`⌘S`).
+3. Click the RackTray menu bar icon to preview sample multi-node Proxmox gauges (`pve-01` / `pve-02`), LXC container controls, a ZFS resilver banner, and live ARM / HandBrake progress.
 
 ## 6. Start Automatically at Login
 

@@ -21,7 +21,9 @@ ARM exposes an active job list JSON endpoint out of the box on its web UI port (
      - **Optional API Key:** Only needed if you put ARM behind an authenticating reverse proxy (sent as both `Authorization: Bearer <key>` and `X-API-Key: <key>`, stored in macOS Keychain).
      - **Allow self-signed TLS:** Toggle **ON** if you reach ARM over HTTPS with a self-signed certificate.
    - Manage completion alerts under **Settings → Notifications** (**Notify on ARM disc rip completion**).
-3. Click **Save Settings**.
+3. Click **Test ARM** to verify connectivity, then click **Save Settings**.
+
+> **Quick Web GUI Shortcut:** Click the top-right external-link button on the **ARM Ripper** card in the HUD to open your ARM web UI in your default browser. Completed rip banners automatically clear back to idle after 60 seconds.
 
 ### Supported JSON Fields
 RackTray flexibly parses ARM dictionary-style (`results: { "0": {...} }`), array-style (`results: [...]` or `jobs: [...]`), and single-object JSON payloads, extracting:

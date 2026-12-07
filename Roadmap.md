@@ -1,5 +1,14 @@
 # RackTray Roadmap
 
+## Completed in `v1.4.0` — Functional Update
+- [x] **Dedicated Native Settings Window (with Sidebar Jump Navigation, Search & About Section):** Replaced the in-popover Settings view with a proper macOS Settings window featuring standard traffic-light controls, a native top-left macOS application menu bar (`Close Window ⌘W`, plus **Help → About RackTray**), automatic Dock icon cleanup on close, sidebar jump navigation, built-in **Settings Search**, inline module visibility switches, and an **About** section.
+- [x] **Multi-Node Proxmox VE Support:** Automatically discovers Proxmox cluster nodes with an interactive node switcher in the HUD.
+- [x] **Opt-In Proxmox LXC & Node Power Actions:** Quick **Start / Stop / Restart** controls for LXC containers (`VM.PowerMgmt`) and **Shutdown / Restart** actions for Proxmox nodes with native confirmation dialogs (`Sys.PowerMgmt`).
+- [x] **Module Web GUI & Finder Shortcuts:** One-click **Open Web GUI** buttons on **Proxmox VE**, **ARM Ripper**, and **HandBrake Server** (including automatic `http://<ssh-host>:5800` support and optional custom URL override), **Test ARM** connection testing, and clickable **Open in Finder** / companion **Mount & Open SMB Share** shortcuts on **Folder Backup**.
+- [x] **Additional Shortcuts Bar:** Optional top-of-HUD quick-launch bar supporting up to **10** customizable browser links as sleek glass icon tiles (pre-seeded on first launch with the RackTray GitHub repository), with auto-fetched website favicons, built-in SF Symbol icons, or custom images.
+- [x] **Scheduled / Automatic Folder Backups:** Configurable **Hourly**, **Daily**, or **Weekly** one-way `rsync` backups running quietly in the background with full support for paths containing spaces and optional completion notifications.
+- [x] **HandBrake Docker (`jlesage/handbrake`) Progress & Queue Clear Fixes (#1):** Fixed `autovideoconverter` log parsing (`Encoding <video>: task ...`), increased SSH log tail to 500 lines, and added 60-second completed-job auto-clear.
+
 ## Completed in `v1.3.0` — Major Release: Widgets & Themes
 - [x] **Built-In Desktop Glass Widget:** Translucent Small, Medium, and Large Tahoe Liquid Glass widget pinned to your desktop wallpaper (or floating above windows) with multi-monitor dragging, position lock, and right-click menu.
 - [x] **Themes, Appearance & Menu Bar Icon Picker:** 6 built-in themes (*Tahoe Sunset*, *Oceanic*, *Emerald*, *Amber*, *Graphite*, *System Accent*) + **Custom** color pickers (with optional per-element `customTheme` hex overrides in `config.json`), native Light/Dark/System appearance, and **9 selectable menu bar icons**.
@@ -13,17 +22,7 @@
 - [x] **Update-Safe Persistent `config.json`:** External JSON config in `~/Library/Application Support/RackTray/config.json` that survives updates.
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
-## Planned Next (`v1.4.0` — Functional Update)
-- [ ] **Dedicated Native Settings Window (with Sidebar Jump Navigation, Search & About Section):** Replace the in-popover Settings view with a proper macOS Settings window featuring standard traffic-light controls, a native top-left macOS application menu bar (`Close Window ⌘W`, plus **Help → About RackTray**), a sidebar whose section links smoothly snap/scroll directly to each module inside the unified settings pane, built-in **Settings Search**, and an **About** section.
-- [ ] **Multi-Node Proxmox VE Support:** Switch between or monitor multiple Proxmox cluster nodes seamlessly.
-- [ ] **Opt-In Proxmox LXC & Node Power Actions:** Quick **Start / Stop / Restart** controls for LXC containers and **Shutdown / Restart** actions for Proxmox nodes (opt-in with confirmation prompts for tokens granted `VM.PowerMgmt` / `Sys.PowerMgmt`).
-- [ ] **Module Web GUI & Finder Shortcuts:**
-  - One-click **Open Web GUI** buttons on the **Proxmox VE**, **ARM Ripper**, and **HandBrake Server** cards (with optional Web GUI URL/port configuration for SSH/Docker HandBrake setups, e.g. `jlesage/handbrake` port `5800`).
-  - One-click **Open in Finder** shortcuts on the **Folder Backup** card for both the local source folder and the SMB destination share—plus an optional (unchecked by default) **Mount & Open SMB Share** link setting for SSH backup targets (required in Setup Wizard when checked).
-- [ ] **Additional Shortcuts Bar:** Optional top-of-HUD quick-launch bar supporting up to **10** customizable browser links as sleek glass icon tiles (pre-seeded on first launch with the RackTray GitHub repository), with icon choices from **built-in symbols**, **custom images**, or **auto-fetched website favicons**. Controlled by its own **Enable Additional Shortcuts** visibility toggle and shows an inline **Configure** prompt when enabled with no shortcuts added.
-- [ ] **Scheduled / Automatic Folder Backups:** Configurable recurring backup schedule (e.g. hourly, daily, or weekly) for the one-way `rsync` Folder Backup module, running quietly in the background with optional completion notifications.
-
-## Ideas for Future Releases
+## Planned Next / Ideas for Future Releases
 - [ ] **Automatic App Updates (Dedicated Updates Settings Section):**
   - New **Updates** section in Settings with toggles to **Check for updates on start** *(enabled by default)* and **Automatically download and install** *(disabled by default)*, plus a manual **Check for Updates** button.
   - Native macOS notification when a new release is available—clicking the notification opens the **Updates** section showing the **current version**, **new version**, and an **Install** button.

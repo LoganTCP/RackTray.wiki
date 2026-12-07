@@ -14,7 +14,7 @@ If your media pipeline splits ripping and encoding across two machines—for exa
 
 ## Method 1: SSH / Docker *(Recommended for Proxmox Docker Containers)*
 
-RackTray connects non-interactively over SSH (`ssh -o BatchMode=yes -o ConnectTimeout=5`) to read `docker logs --tail 250 <container>` (or tail a specific log file on the server), requiring zero extra web services on your host.
+RackTray connects non-interactively over SSH (`ssh -o BatchMode=yes -o ConnectTimeout=5`) to read `docker logs --tail 500 <container>` (or tail a specific log file on the server), requiring zero extra web services on your host.
 
 ### 1. Set up passwordless SSH from your Mac
 If you don't already have an SSH key:
@@ -50,13 +50,14 @@ ssh-copy-id -i ~/.ssh/id_ed25519.pub user@192.168.1.x
   - **SSH Port:** `22` *(or your custom SSH port)*
   - **SSH Key:** `~/.ssh/id_ed25519` *(required if your key isn't loaded in the default SSH agent)*
   - **Remote Log Path *(optional)*:** Leave **blank** to read `docker logs`, or enter a path like `/srv/handbrake/config/log/hb/conversion.log` to tail that file instead (useful if you don't want to grant the SSH user Docker group access).
+  - **Web GUI URL *(optional)*:** Leave blank in **SSH / Docker** mode to default the card's Web GUI shortcut to `http://<ssh-host>:5800` (standard `jlesage/handbrake` port), or enter a custom reverse-proxy URL (e.g. `https://handbrake.example.local`).
 - Click **Test HandBrake** → **Save Settings**.
 
 ### Built-in `jlesage/handbrake` Support
-RackTray natively parses `jlesage/handbrake` log entries including:
+RackTray natively parses both `jlesage/handbrake`'s `autovideoconverter` logs and standard `HandBrakeCLI` output:
 - `[autovideoconverter] Starting conversion of '/watch/Movie.mkv'` *(extracts title & resets previous completed job state)*
-- `Encoding: task 1 of 1, 64.25 % (142.3 fps, avg 138.1 fps, ETA 00h08m12s)`
-- `[autovideoconverter] Conversion ended successfully.` *(triggers a native "RackTray — Encode Complete" notification)*
+- `[autovideoconverter] Encoding /watch/Movie.mkv: task 1 of 1, 64.25 % (142.3 fps, avg 138.1 fps, ETA 00h08m12s)` *(extracts movie title, live percentage, FPS, and ETA even after long log rollovers)*
+- `[autovideoconverter] Conversion ended successfully.` *(triggers a native "RackTray — Encode Complete" notification and automatically clears back to idle after 60 seconds)*
 
 ---
 

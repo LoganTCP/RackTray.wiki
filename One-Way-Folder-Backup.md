@@ -17,10 +17,11 @@ Open RackTray → **Settings** → **Folder Backup (rsync)**:
 #### Option A: SSH Target
 Ideal for syncing directly to a Proxmox host, TrueNAS, Unraid, or Linux NAS over SSH:
 - **SSH Host:** **User** (`root` pre-filled) `@` **IP / Hostname** (`192.168.1.x` or `nas.local`)
-- **Remote Folder Path:** Pre-filled as `/mnt/backups/` (update to your destination directory)
+- **Remote Folder Path:** Pre-filled as `/mnt/backups/` (update to your destination directory — paths containing spaces like `/mnt/backups/MacBook Air/` are automatically quoted safely for macOS `openrsync`)
+- **Mount & Open Companion SMB Share in Finder *(optional, unchecked by default)*:** Check this option and provide an `smb://...` URL (spaces are percent-encoded automatically) to add a one-click SMB Finder shortcut directly on the Folder Backup HUD card.
 - **Advanced Options *(optional)*:**
   - **SSH Port:** `22` *(or custom port)*
-  - **SSH Key *(optional)*:** Path to your private key (e.g., `~/.ssh/id_ed25519`). Make sure passwordless SSH key login works from your Mac (`ssh-copy-id`) since transfers run non-interactively.
+  - **SSH Key *(optional)*:** Path to your private key (e.g., `~/.ssh/id_ed25519`). Make sure passwordless SSH key login works from your Mac (`ssh-copy-id`) since transfers run non-interactively (`-o BatchMode=yes`).
 
 #### Option B: Mounted SMB Target
 Ideal for macOS Finder-mounted SMB/AFP/NFS volumes:
@@ -28,7 +29,14 @@ Ideal for macOS Finder-mounted SMB/AFP/NFS volumes:
 - **Mounted SMB Destination Folder:** Click **Choose…** and pick the folder under `/Volumes/...` (e.g., `/Volumes/Backups/Folder/`).
 - Before starting, RackTray verifies that the `/Volumes/<Share>` mount exists so it will never accidentally write into an empty local `/Volumes` directory if the share isn't mounted.
 
-### 3. Verify the Command Preview
+### 3. Automatic Backup Schedule *(Optional)*
+Under **Settings → Folder Backup**, enable **Automatic Schedule** to run your one-way `rsync` backup quietly in the background on an **Hourly**, **Daily** (at a chosen time), or **Weekly** (on a chosen weekday & time) schedule. The HUD card displays a live schedule pill with the next run summary.
+
+### 4. Quick Finder & SMB Shortcuts
+- Click the top-right **Folder** icon (or the source path row) on the **Folder Backup** card to open your local source folder in Finder.
+- Click the top-right **Drive / SMB** icon (or the SMB destination path row) to open your mounted SMB target in Finder—or, in SSH mode with the companion SMB checkbox enabled, mount and open your configured `smb://...` share.
+
+### 5. Verify the Command Preview
 Check **Advanced Options** in the Folder Backup settings card to inspect **COMMAND PREVIEW (STRICT ONE-WAY)**—it shows the exact `rsync -avh --progress ...` command RackTray will execute.
 
 Click **Save Settings**.

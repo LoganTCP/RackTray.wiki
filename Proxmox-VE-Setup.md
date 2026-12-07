@@ -49,8 +49,12 @@ RackTray connects to your Proxmox VE server using a read-only **API Token** over
 
 ## Using the Proxmox HUD Card
 
+- **Multi-Node Cluster Switcher:** On multi-node Proxmox clusters, click the node name dropdown in the card header to switch between any online node discovered via `/api2/json/nodes`.
+- **Open Web GUI Shortcut:** Click the top-right external-link button on the Proxmox card to jump straight to your Proxmox VE web interface in your default browser.
 - **CPU & RAM Rings:** Color shifts automatically from cyan/blue → orange (≥ 75%) → red (≥ 90%).
-- **LXC Containers:** Shows your watched containers as compact status pills. Click **`X/Y running`** in the corner to expand and inspect every LXC container on the node along with live RAM usage.
+- **LXC Containers & Opt-In Power Actions:** Shows your watched containers as compact status pills. Click **`X/Y running`** in the corner to expand and inspect every LXC container on the node along with live RAM usage.
+  - Enable **Allow LXC Start / Stop / Restart controls** under **Settings → Proxmox VE → Advanced Options** to turn each container pill into a quick power menu *(requires `VM.PowerMgmt` on your API token)*.
+- **Opt-In Node Power Actions:** Enable **Allow Node Restart / Shutdown controls** under **Settings → Proxmox VE → Advanced Options** to add a power menu in the node header with a native macOS confirmation dialog before sending any command *(requires `Sys.PowerMgmt` on your API token)*.
 - **ZFS Pools:** Displays each pool's health (`ONLINE`, `DEGRADED`, `FAULTED`), capacity bar, and automatically surfaces a highlighted banner with percentage progress whenever a **resilver** or **scrub** is active or if any leaf vdev reports read/write/checksum errors.
 
 ## Troubleshooting
