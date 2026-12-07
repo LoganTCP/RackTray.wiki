@@ -23,7 +23,7 @@
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
 ## Planned Next (`v1.5.0`)
-- [ ] **Folder Backup — Explicit Server Cleanup Button:** Add an explicit **Clean Up** action (separate from normal one-way backups, which remain strictly without `--delete`) to remove files on the remote backup server that no longer exist on your Mac, guarded by an **"Are you sure?"** confirmation prompt before deleting anything.
+- [ ] **Folder Backup — Explicit One-Time Server Cleanup:** Accessible from a small `•••` dropdown menu next to **Back Up** on the main tray Folder Backup card. Runs a one-time cleanup pass to remove files on the remote backup server that no longer exist on your Mac (while normal manual and scheduled backups remain strictly one-way without `--delete`), guarded by an **"Are you sure?"** confirmation prompt and streaming live transfer status/logs just like a normal backup.
 - [ ] **Automatic App Updates (Dedicated Updates Settings Section):**
   - New **Updates** section in Settings with toggles to **Check for updates on start** *(enabled by default)* and **Automatically download and install** *(disabled by default)*, plus a manual **Check for Updates** button.
   - Native macOS notification when a new release is available—clicking the notification opens the **Updates** section showing the **current version**, **new version**, and an **Install** button.
