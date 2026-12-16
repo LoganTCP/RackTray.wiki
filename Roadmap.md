@@ -34,6 +34,7 @@
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
 ## Ideas for Future Releases
+- [ ] **ARM `abcde` Audio CD Ripping Progress:** Parse `abcde` log lines (`Grabbing entire CD - tracks: 01 02 ...` for total track count, `Selected: #1 (Artist / Album)` for disc title, `Grabbing track (\d+): (.+?)\.\.\.` for ripping progress, and `Encoding track (\d+) of (\d+):` / `Tagging track (\d+) of (\d+):` for encoding/tagging progress) so RackTray shows live percentage, current track title, and stage even when ARM's own UI doesn't display `abcde` progress.
 - [ ] Optional Homebrew Cask formula (`brew install --cask racktray`)
 
 ---
