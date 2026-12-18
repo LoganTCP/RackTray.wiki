@@ -33,7 +33,13 @@
 - [x] **Update-Safe Persistent `config.json`:** External JSON config in `~/Library/Application Support/RackTray/config.json` that survives updates.
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
+## Known Bugs
+- **Stale Module Status When Offline (All Releases through `v1.5.0`):** When a monitored host or service goes offline (Proxmox VE, ARM, or HandBrake Server), RackTray continues displaying the last successful snapshot (e.g., previous CPU/memory/container/storage stats, last transcode progress, or "waiting for next disc") as if it were still online, and the menu bar icon/percentage badge can remain stuck on a previously active job.
+
 ## Ideas for Future Releases
+- [ ] **Offline Module Banner, Dimmed Last-Known State & Menu Bar Reset:**
+  - Show an **Offline** status banner over any unreachable module while keeping the card layout intact and dimming/greying out the last-known telemetry (adapted cleanly for both Dark and Light mode).
+  - Clear the menu bar tray icon and percentage badge back to default whenever a previously active process's module goes offline.
 - [ ] **ARM `abcde` Audio CD Ripping Progress:** Parse `abcde` log lines (`Grabbing entire CD - tracks: 01 02 ...` for total track count, `Selected: #1 (Artist / Album)` for disc title, `Grabbing track (\d+): (.+?)\.\.\.` for ripping progress, and `Encoding track (\d+) of (\d+):` / `Tagging track (\d+) of (\d+):` for encoding/tagging progress) so RackTray shows live percentage, current track title, and stage even when ARM's own UI doesn't display `abcde` progress.
 - [ ] Optional Homebrew Cask formula (`brew install --cask racktray`)
 
