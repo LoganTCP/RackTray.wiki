@@ -41,6 +41,7 @@
   - Show an **Offline** status banner over any unreachable module while keeping the card layout intact and dimming/greying out the last-known telemetry (adapted cleanly for both Dark and Light mode).
   - Clear the menu bar tray icon and percentage badge back to default whenever a previously active process's module goes offline.
 - [ ] **ARM `abcde` Audio CD Ripping Progress:** Parse `abcde` log lines (`Grabbing entire CD - tracks: 01 02 ...` for total track count, `Selected: #1 (Artist / Album)` for disc title, `Grabbing track (\d+): (.+?)\.\.\.` for ripping progress, and `Encoding track (\d+) of (\d+):` / `Tagging track (\d+) of (\d+):` for encoding/tagging progress) so RackTray shows live percentage, current track title, and stage even when ARM's own UI doesn't display `abcde` progress.
+- [ ] **Custom SMB Share Shortcuts in Additional Shortcuts:** Allow adding `smb://` share URLs (with spaces percent-encoded automatically) to the top **Additional Shortcuts** bar alongside browser links—mounting and opening the network share directly in Finder with one click.
 - [ ] Optional Homebrew Cask formula (`brew install --cask racktray`)
 
 ---
