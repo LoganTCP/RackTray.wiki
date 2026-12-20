@@ -25,13 +25,15 @@ ARM exposes an active job list JSON endpoint out of the box on its web UI port (
 
 > **Quick Web GUI Shortcut:** Click the top-right external-link button on the **ARM Ripper** card in the HUD to open your ARM web UI in your default browser. Completed rip banners automatically clear back to idle after 60 seconds.
 
-### Supported JSON Fields
+### Supported JSON Fields & Audio CD (`abcde`) Progress
 RackTray flexibly parses ARM dictionary-style (`results: { "0": {...} }`), array-style (`results: [...]` or `jobs: [...]`), and single-object JSON payloads, extracting:
 - `title` / `title_auto` / `label` / `name`
-- `disctype` / `video_type` (`DVD`, `BLU-RAY`, `CD`)
-- `status` & `stage` (`identifying`, `ripping`, `transcoding`, `waiting`, `completed`, `failed`)
+- `disctype` / `video_type` (`DVD`, `BLU-RAY`, `CD`, `MUSIC`)
+- `status` & `stage` (`identifying`, `ripping`, `encoding`, `tagging`, `transcoding`, `waiting`, `completed`, `failed`)
 - `progress` / `progress_round` / `percent`
-- `fps` and `eta` / `time_remaining`
+- `fps`, `eta` / `time_remaining`, and `logfile`
+
+When ripping an **Audio CD** via `abcde`, if ARM's `/json?mode=joblist` reports `0%` or omits progress, RackTray automatically fetches the active job's log from ARM's `/logreader` endpoint (or parses it directly in **Log File** mode) to extract total track count, album title (`Selected: #1 (...)`), live weighted percentage, current track name, and **Ripping → Encoding → Tagging** stage pills.
 
 ## Option 2: Local or Mounted Log File
 
