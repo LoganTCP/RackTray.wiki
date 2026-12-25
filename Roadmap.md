@@ -38,6 +38,14 @@
 - [x] **Update-Safe Persistent `config.json`:** External JSON config in `~/Library/Application Support/RackTray/config.json` that survives updates.
 - [x] **Auto-Fitting & Resizable Popover + Right-Click Menu Bar Menu:** Native `NSStatusItem` + `NSPopover` resizing with quick-access right-click Quit/Refresh/Settings/Reset Size.
 
+## Planned for `v1.7.0`
+- [ ] **Multiple Folder Backup Profiles with Independent Automatic Controls:** Support configuring multiple independent one-way folder backup targets/profiles, each with its own source, destination, exclusions, manual trigger, and automatic schedule/catch-up controls.
+
+### Fixes Slated for `v1.7.0`
+- [ ] **Offline Banner Overflow on Compact Modules:** Keep the adaptive **Offline** overlay banner cleanly inset inside smaller/compact module cards so it never hangs slightly past the card edges.
+- [ ] **Small-Screen / Low-DPI Popover Scaling & Clipping:** Fix popover layout/sizing on older or smaller-DPI MacBooks where the popover shrinks while inner content stays at its original width/height, pushing the **Settings** button, **Refresh** button, and bottom-right resize handle off-screen.
+- [ ] **Refresh Button Stuck Highlighted:** Clear the regression causing the top-bar **Refresh** button to remain visually highlighted/focused.
+
 ## Ideas for Future Releases
 - [ ] Optional Homebrew Cask formula (`brew install --cask racktray`)
 
